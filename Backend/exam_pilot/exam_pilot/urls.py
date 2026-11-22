@@ -17,6 +17,18 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
+from accounts.views import TrainerProfileCreate,TrainerProfileRetrieveUpdateView
+
+from rest_framework.authtoken.views import ObtainAuthToken
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    #accounts
+    path("trainer/signup/",TrainerProfileCreate.as_view()),
+
+    #token
+    path("token/",ObtainAuthToken.as_view()),
+
+    #trainer profile
+    path("trainer/profile/",TrainerProfileRetrieveUpdateView.as_view()),
 ]
