@@ -43,12 +43,12 @@ class StudentProfile(models.Model):
 
 def create_trainer_profile(sender,instance,created,**kwargs):
     if created and instance.role=="tutor":
-        TrainerProfile.objects.create(User=instance)
+        TrainerProfile.objects.create(user=instance)
 
 post_save.connect(create_trainer_profile,sender=User)
 
 def create_student_profile(sender,instance,created,**kwargs):
-    if created and instance.role=="tutor":
-        StudentProfile.objects.create(User=instance)
+    if created and instance.role=="student":
+        StudentProfile.objects.create(user=instance)
 
 post_save.connect(create_student_profile,sender=User)

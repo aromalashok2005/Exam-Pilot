@@ -1,0 +1,42 @@
+# ======================Accounts
+
+#api call for trainer signup
+###
+POST http://127.0.0.1:8000/trainer/signup/
+Content-Type: application/json
+
+{
+    "username":"T1",
+    "email":"t1@gmail.com",
+    "password":"pwd@123",
+    "phone":"9995559990"
+}
+
+
+###
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username":"T1",
+    "password":"pwd@123"
+}
+
+#api call for getting user profile
+###
+GET http://127.0.0.1:8000/trainer/profile/
+Accept: application/json
+Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+#api call for updating user profile
+###
+PUT http://127.0.0.1:8000/trainer/profile/
+Content-Type: application/json
+Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+
+{
+    "bio":"Assistant",
+    "expertise":"django",
+    "experience_years":"2",
+    "organization":"qw"
+}
+
