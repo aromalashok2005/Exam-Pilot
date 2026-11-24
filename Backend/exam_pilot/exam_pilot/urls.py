@@ -20,6 +20,10 @@ from django.urls import path
 from accounts.views import TrainerProfileCreate,TrainerProfileRetrieveUpdateView
 
 from rest_framework.authtoken.views import ObtainAuthToken
+
+from assessment_management.views import AssessmentListCreate,AssessmentRetrieveUpdateDelete
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -31,4 +35,10 @@ urlpatterns = [
 
     #trainer profile
     path("trainer/profile/",TrainerProfileRetrieveUpdateView.as_view()),
+
+    #assessment retrieve
+    path("trainer/assessment/",AssessmentListCreate.as_view()),
+
+    #assessment retrieve update delete
+    path("trainer/assessment/<int:pk>/",AssessmentRetrieveUpdateDelete.as_view()),
 ]

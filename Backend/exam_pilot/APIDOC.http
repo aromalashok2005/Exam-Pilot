@@ -40,3 +40,52 @@ Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
     "organization":"qw"
 }
 
+# assessment all view
+###
+GET http://127.0.0.1:8000/trainer/assessment/
+Accept: application/json
+Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+
+#create assesment
+###
+POST http://127.0.0.1:8000/trainer/assessment/
+Content-Type: application/json
+Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+
+{
+    "title":"assessment2",
+    "batch":"batch1",
+    "duration":"2"
+}
+
+
+#assessment id retrieve
+###
+GET http://127.0.0.1:8000/trainer/assessment/1/
+Accept: application/json
+Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+
+#assessment id update
+###
+PUT http://127.0.0.1:8000/trainer/assessment/1/
+Content-Type: application/json
+Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+
+{
+    "id": 1,
+    "title": "assessment1",
+    "slug": "assessment1",
+    "batch": "batch2",
+    "duration": 3,
+    "start_time": null,
+    "end_time": null,
+    "created_at": "2026-11-24T16:30:43.214171Z",
+    "updated_at": "2026-11-24T16:30:43.214208Z",
+    "trainer": 1
+}
+
+#assessment id delete
+###
+DELETE http://127.0.0.1:8000/trainer/assessment/2/
+Accept: application/json
+Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
