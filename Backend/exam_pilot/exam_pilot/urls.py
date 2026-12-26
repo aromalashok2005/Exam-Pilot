@@ -17,28 +17,88 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from accounts.views import TrainerProfileCreate,TrainerProfileRetrieveUpdateView
+from accounts.views import (
+    StudentProfileRetrieveUpdateView,
+    StudentSignupView,
+    TutorProfileCreate,
+    TutorProfileRetrieveUpdateView,
+)
 
 from rest_framework.authtoken.views import ObtainAuthToken
 
-from assessment_management.views import AssessmentListCreate,AssessmentRetrieveUpdateDelete
+from assessment_management.views import (
+    AssessmentListCreate,
+    AssessmentRetrieveUpdateDelete,
+    StudentAssessmentDetailView,
+    StudentAssessmentListView,
+)
+from question_management.views import QuestionCreateView, QuestionRetrieveUpdateDestroyView
+from submission_management.views import (
+    SubmissionListCreateView,
+    SubmitSubmissionView,
+    SubmissionResultView,
+    TutorAssessmentSubmissionListView,
+)
+
+from answer_management.views import (
+    AnswerListCreateView,
+    AnswerEvaluationView,
+    TutorSubmissionAnswerListView,
+)
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 
     #accounts
-    path("trainer/signup/",TrainerProfileCreate.as_view()),
+    path("tutor/signup/",TutorProfileCreate.as_view()),
 
     #token
     path("token/",ObtainAuthToken.as_view()),
 
     #trainer profile
-    path("trainer/profile/",TrainerProfileRetrieveUpdateView.as_view()),
+    path("tutor/profile/",TutorProfileRetrieveUpdateView.as_view()),
+
+    #student signup
+    path("student/signup/",StudentSignupView.as_view()),
+
+    #student profile
+    path("student/profile/",StudentProfileRetrieveUpdateView.as_view()),
 
     #assessment retrieve
-    path("trainer/assessment/",AssessmentListCreate.as_view()),
+    path("tutor/assessment/",AssessmentListCreate.as_view()),
 
     #assessment retrieve update delete
-    path("trainer/assessment/<int:pk>/",AssessmentRetrieveUpdateDelete.as_view()),
+    path("tutor/assessment/<int:pk>/",AssessmentRetrieveUpdateDelete.as_view()),
+
+    #question create for an assessment
+    path("tutor/assessment/<int:pk>/questions/",QuestionCreateView.as_view()),
+
+    #question retrieve update delete
+    path("tutor/questions/<int:pk>/",QuestionRetrieveUpdateDestroyView.as_view()),
+
+    #student assessment list and detail (read-only, includes questions)
+    path("student/assessments/",StudentAssessmentListView.as_view()),
+    path("student/assessments/<int:pk>/",StudentAssessmentDetailView.as_view()),
+
+    #submission create
+    path('student/assessment/<int:pk>/submissions/',SubmissionListCreateView.as_view()),
+
+    #submit 
+    path('student/submission/<int:pk>/submit/',SubmitSubmissionView.as_view()),
+
+    #result
+    path('student/submission/<int:pk>/result/',SubmissionResultView.as_view()),
+
+    #answers
+    path('student/submission/<int:submission_id>/question/<int:question_id>/answers/',AnswerListCreateView.as_view()),
+
+    #Tutor views answers for a submission
+    path('tutor/submissions/<int:pk>/answers/',TutorSubmissionAnswerListView.as_view()),
+
+    #Tutor views submissions and stats for an assessment
+    path('tutor/assessment/<int:pk>/submissions/',TutorAssessmentSubmissionListView.as_view()),
+
+    #Evaluate
+    path('tutor/answer/<int:pk>/evaluate/',AnswerEvaluationView.as_view()),
 ]

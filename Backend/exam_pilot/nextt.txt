@@ -1,0 +1,14 @@
+question
+
+title
+description
+assesssment - fk to assessment model
+order - auto
+sample input
+sample output
+created_at
+updated at
+
+two more models
+answer model and submission model
+

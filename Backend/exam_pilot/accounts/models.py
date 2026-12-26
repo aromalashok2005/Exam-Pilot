@@ -8,7 +8,7 @@ class User(AbstractUser):
     ROLE_CHOICES=[("tutor","tutor"),("student","student")]
     role=models.CharField(max_length=20,choices=ROLE_CHOICES)
 
-class TrainerProfile(models.Model):
+class TutorProfile(models.Model):
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
@@ -22,7 +22,7 @@ class TrainerProfile(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"TrainerProfile: {self.user.username}"
+        return f"TutorProfile: {self.user.username}"
 
 
 class StudentProfile(models.Model):
@@ -41,11 +41,11 @@ class StudentProfile(models.Model):
         return f"StudentProfile: {self.user.username}"
 
 
-def create_trainer_profile(sender,instance,created,**kwargs):
+def create_tutor_profile(sender,instance,created,**kwargs):
     if created and instance.role=="tutor":
-        TrainerProfile.objects.create(user=instance)
+        TutorProfile.objects.create(user=instance)
 
-post_save.connect(create_trainer_profile,sender=User)
+post_save.connect(create_tutor_profile,sender=User)
 
 def create_student_profile(sender,instance,created,**kwargs):
     if created and instance.role=="student":

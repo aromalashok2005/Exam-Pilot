@@ -1,8 +1,8 @@
 # ======================Accounts
 
-#api call for trainer signup
+#api call for tutor signup
 ###
-POST http://127.0.0.1:8000/trainer/signup/
+POST http://127.0.0.1:8000/tutor/signup/
 Content-Type: application/json
 
 {
@@ -24,14 +24,15 @@ Content-Type: application/json
 
 #api call for getting user profile
 ###
-GET http://127.0.0.1:8000/trainer/profile/
+GET http://127.0.0.1:8000/tutor/profile/
 Accept: application/json
-Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
 #api call for updating user profile
 ###
-PUT http://127.0.0.1:8000/trainer/profile/
+PUT http://127.0.0.1:8000/tutor/profile/
 Content-Type: application/json
-Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
 
 {
     "bio":"Assistant",
@@ -40,52 +41,223 @@ Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
     "organization":"qw"
 }
 
+
+# =======================================================
+
+# student signup
+###
+POST http://127.0.0.1:8000/student/signup/
+Content-Type: application/json
+
+{
+    "username": "S1",
+    "email": "s1@example.com",
+    "password": "pwd@123",
+    "phone": "5551234567"
+}
+
+# get a token for the student
+###
+POST http://127.0.0.1:8000/token/
+Content-Type: application/json
+
+{
+    "username": "S1",
+    "password": "pwd@123"
+}
+
+# get student profile 
+###
+GET http://127.0.0.1:8000/student/profile/
+Accept: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+# update student profile
+###
+PUT http://127.0.0.1:8000/student/profile/
+Content-Type: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+
+{
+    "bio": "Studying BCA",
+    "education": "BCA",
+    "skills": "Python, Django"
+}
+
+# =====================================
+
+
 # assessment all view
 ###
-GET http://127.0.0.1:8000/trainer/assessment/
+GET http://127.0.0.1:8000/tutor/assessment/
 Accept: application/json
-Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
 
 #create assesment
 ###
-POST http://127.0.0.1:8000/trainer/assessment/
+POST http://127.0.0.1:8000/tutor/assessment/
 Content-Type: application/json
-Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
 
 {
-    "title":"assessment2",
-    "batch":"batch1",
-    "duration":"2"
+  "title": "HTML Final Test",
+  "batch": "Batch A",
+  "date": "2026-12-26",
+  "start_time": "23:30:00",
+  "duration": 60
 }
 
 
-#assessment id retrieve
+
+#assessment retrieve
 ###
-GET http://127.0.0.1:8000/trainer/assessment/1/
+GET http://127.0.0.1:8000/tutor/assessment/6/
 Accept: application/json
-Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
 
 #assessment id update
 ###
-PUT http://127.0.0.1:8000/trainer/assessment/1/
+PUT http://127.0.0.1:8000/tutor/assessment/1/
 Content-Type: application/json
-Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
 
 {
-    "id": 1,
-    "title": "assessment1",
-    "slug": "assessment1",
-    "batch": "batch2",
-    "duration": 3,
-    "start_time": null,
-    "end_time": null,
-    "created_at": "2026-11-24T16:30:43.214171Z",
-    "updated_at": "2026-11-24T16:30:43.214208Z",
-    "trainer": 1
+  "title": "assessment1",
+  "batch": "batch2",
+  "duration": 1,
+  "date": null,
+  "time": null,
+  "start_time": null,
+  "end_time": null
 }
 
-#assessment id delete
+#assessment delete
 ###
-DELETE http://127.0.0.1:8000/trainer/assessment/2/
+DELETE http://127.0.0.1:8000/tutor/assessment/2/
 Accept: application/json
-Authorization: Token e255b08f88c19c6c406da5c29486e98ffe650a2f
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+# ============================================================
+
+# create a question for an assessment 
+###
+POST http://127.0.0.1:8000/tutor/assessment/6/questions/
+Content-Type: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+{
+  "title": "Anchor Tag",
+  "description": "Which tag creates a hyperlink?",
+  "max_marks": "7.50"
+}
+
+
+
+
+# retrieve a question 
+###
+GET http://127.0.0.1:8000/tutor/questions/5/
+Accept: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+# update a question
+###
+PUT http://127.0.0.1:8000/tutor/questions/1/
+Content-Type: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+{
+    "title": "Add two integers",
+    "description": "Read two integers and print their sum.",
+    "sample_input": "4 6",
+    "sample_output": "10"
+}
+
+
+
+# delete a question
+###
+DELETE http://127.0.0.1:8000/tutor/questions/1/
+Accept: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+# ====================== Student assessments (read-only)
+
+# list all assessments with their questions
+###
+GET http://127.0.0.1:8000/student/assessments/
+Accept: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+
+# retrieve a single assessment with its questions
+###
+GET http://127.0.0.1:8000/student/assessments/6/
+Accept: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+
+# ====================== Student submission 
+
+# Create a submission for assessment 1.Use the returned submission id in the answer url and submit requests below.
+###
+POST http://127.0.0.1:8000/student/assessment/6/submissions/
+Content-Type: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+
+{}
+
+# Submit an answer for a question in the assessment
+###
+POST http://127.0.0.1:8000/student/submission/3/question/9/answers/
+Content-Type: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+
+{"answer": "<h1>"}
+
+# Submission completed 
+###
+PATCH http://127.0.0.1:8000/student/submission/3/submit/
+Content-Type: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+
+{}
+
+# ====================== tutor review and evaluation
+
+# View submitted answers
+###
+GET http://127.0.0.1:8000/tutor/submissions/3/answers/
+Accept: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+# View assessment summary stats (total_submissions, evaluated_submissions, highest_mark, lowest_mark, average_mark) and the list of student submissions
+###
+GET http://127.0.0.1:8000/tutor/assessment/6/submissions/
+Accept: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+# Evaluate answer 
+###
+PATCH http://127.0.0.1:8000/tutor/answer/5/evaluate/
+Content-Type: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
+{
+    "mark": "6.50",
+    "remark": "Nice"
+}
+
+
+
+
+# ====================== Student result
+
+# List all submission
+###
+GET http://127.0.0.1:8000/student/submission/1/result/
+Accept: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
+
+# List the student's submissions for perticular assessment .
+###
+GET http://127.0.0.1:8000/student/assessment/1/submissions/
+Accept: application/json
+Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
