@@ -245,6 +245,12 @@ Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
     "remark": "Nice"
 }
 
+# AI evaluate all answers of a submission (pk is submission id; overwrites existing marks, can be called again to re-evaluate)
+###
+POST http://127.0.0.1:8000/tutor/submissions/3/evaluate-ai/
+Accept: application/json
+Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
+
 
 
 
@@ -252,7 +258,7 @@ Authorization: Token d9cf3b5a56b53e47c85b5bf9a0e2742d362eb283
 
 # List all submission
 ###
-GET http://127.0.0.1:8000/student/submission/1/result/
+GET http://127.0.0.1:8000/student/submission/3/result/
 Accept: application/json
 Authorization: Token 4b74a436d2fc3db1f66be611712441ea6f9c3e70
 

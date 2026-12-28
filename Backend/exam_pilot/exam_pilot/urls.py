@@ -43,6 +43,7 @@ from submission_management.views import (
 from answer_management.views import (
     AnswerListCreateView,
     AnswerEvaluationView,
+    SubmissionEvaluationView,
     TutorSubmissionAnswerListView,
 )
 
@@ -101,4 +102,7 @@ urlpatterns = [
 
     #Evaluate
     path('tutor/answer/<int:pk>/evaluate/',AnswerEvaluationView.as_view()),
+
+    #AI evaluate all answers of a submission (pk is submission id; overwrites existing marks)
+    path('tutor/submissions/<int:pk>/evaluate-ai/',SubmissionEvaluationView.as_view()),
 ]

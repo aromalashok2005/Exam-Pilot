@@ -1,8 +1,13 @@
+import logging
+
+from google.genai import errors
 from rest_framework.generics import CreateAPIView, ListAPIView, UpdateAPIView
 from rest_framework import authentication, permissions, status
 from rest_framework.exceptions import PermissionDenied, ValidationError
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
+from django.db import transaction
 from django.shortcuts import get_object_or_404
 
 from answer_management.models import Answer
@@ -11,12 +16,14 @@ from answer_management.serializers import (
     AnswerEvaluationSerializer,
     TutorSubmissionAnswerSerializer,
 )
+from answer_management.services import evaluate_submission
 
 from submission_management.models import Submission
 from question_management.models import Question
-from accounts.permission import IsStudent
+from accounts.permission import IsStudent, IsTutor
 
-from rest_framework.exceptions import PermissionDenied
+
+logger = logging.getLogger(__name__)
 
 
 class AnswerListCreateView(CreateAPIView):
@@ -110,3 +117,71 @@ class AnswerEvaluationView(UpdateAPIView):
         return Answer.objects.filter(
             submission__assessment__tutor=self.request.user
         )
+
+
+class SubmissionEvaluationView(APIView):
+
+    authentication_classes = [authentication.TokenAuthentication]
+    permission_classes = [IsTutor]
+
+    def post(self, request, pk):
+        submission = get_object_or_404(
+            Submission,
+            id=pk,
+            assessment__tutor=request.user,
+            status='completed',
+        )
+
+        # Missing answers for skipped questions still need a row and a mark.
+        for question in submission.assessment.questions.all():
+            Answer.objects.get_or_create(submission=submission, question=question)
+
+        try:
+            results = evaluate_submission(submission)
+        except ValueError as e:
+            return Response(
+                {"error": str(e)},
+                status=status.HTTP_502_BAD_GATEWAY
+            )
+        except errors.APIError as exc:
+            logger.warning(
+                "AI evaluation failed: %s %s %s", exc.code, exc.status, exc.message
+            )
+            if exc.code == 503:
+                return Response(
+                    {"error": "AI evaluation failed due to high demand. Please try again."},
+                    status=status.HTTP_503_SERVICE_UNAVAILABLE
+                )
+            return Response(
+                {"error": "AI evaluation failed. Please try again."},
+                status=status.HTTP_502_BAD_GATEWAY
+            )
+        except Exception:
+            logger.exception("AI evaluation failed")
+            return Response(
+                {"error": "AI evaluation failed. Please try again."},
+                status=status.HTTP_502_BAD_GATEWAY
+            )
+
+        with transaction.atomic():
+            for answer in submission.answers.all():
+                result = results[answer.question_id]
+                answer.mark = result["mark"]
+                answer.remark = result["remark"]
+                answer.save(update_fields=["mark", "remark", "updated_at"])
+
+        answers = submission.answers.select_related("question").order_by("question__order")
+        return Response({
+            "message": "Submission evaluated successfully",
+            "submission_id": submission.id,
+            "answers": [
+                {
+                    "id": answer.id,
+                    "question_id": answer.question_id,
+                    "question_title": answer.question.title,
+                    "mark": str(answer.mark),
+                    "remark": answer.remark,
+                }
+                for answer in answers
+            ],
+        })
